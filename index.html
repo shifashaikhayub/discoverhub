@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DiscoverHub | Developed by Shaikh Shifa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ========== 1. SIGN-IN SCREEN ========== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="logo-wrap lg" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="2.4" opacity="0.3" />
+            <path d="M18 6 L22.2 14.8 L31 18 L22.2 21.2 L18 30 L13.8 21.2 L5 18 L13.8 14.8 Z" fill="currentColor" />
+            <circle cx="18" cy="18" r="2.6" fill="var(--accent-text)" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name lg">Discover<span>Hub</span></h1>
+          <p class="brand-credit">Developed by Shaikh Shifa</p>
+        </div>
+      </div>
+
+      <h2 class="auth-title">Sign in to start discovering</h2>
+      <p class="auth-sub">One workspace for unlimited real results—projects, papers, images, accounts, books &amp; sponsors.</p>
+
+      <form id="authForm" class="auth-form">
+        <label>
+          Full Name
+          <input id="authName" type="text" placeholder="e.g. Shaikh Shifa" required />
+        </label>
+        <label>
+          Email Address
+          <input id="authEmail" type="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Select Your Profile
+          <select id="authRole">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher / Professor</option>
+            <option value="employee">Employee / Professional</option>
+            <option value="founder">Founder / Creator</option>
+            <option value="shopper">Shopper / General</option>
+          </select>
+        </label>
+        <button type="submit" class="btn-primary">Continue with Email</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+      <button id="guestBtn" type="button" class="btn-ghost">Try as Guest</button>
+      <p class="auth-note">Demo auth stored locally in your browser.</p>
+    </div>
+  </div>
+
+  <!-- ========== 2. MAIN APP WORKSPACE ========== -->
+  <div id="appShell" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-wrap" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="22" height="22" fill="none">
+            <circle cx="18" cy="18" r="13" stroke="currentColor" stroke-width="2.4" opacity="0.3" />
+            <path d="M18 6 L22.2 14.8 L31 18 L22.2 21.2 L18 30 L13.8 21.2 L5 18 L13.8 14.8 Z" fill="currentColor" />
+            <circle cx="18" cy="18" r="2.6" fill="var(--accent-text)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Discover<span>Hub</span></span>
+          <span class="brand-credit">Developed by Shaikh Shifa</span>
+        </div>
+      </div>
+
+      <button id="newSearchBtn" class="new-chat-btn" type="button">+ New Search</button>
+
+      <div class="side-section">
+        <label class="side-label" for="roleSelect">Your Profile</label>
+        <select id="roleSelect" class="role-select">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher / Professor</option>
+          <option value="employee">Employee / Professional</option>
+          <option value="founder">Founder / Creator</option>
+          <option value="shopper">Shopper / General</option>
+        </select>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-view="explore">Explore</button>
+        <button class="nav-btn" data-view="saved">
+          Saved <span id="savedCount" class="badge">0</span>
+        </button>
+      </nav>
+
+      <div class="history-box">
+        <span class="side-label">Recent Searches</span>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+
+      <div class="side-footer">
+        <div class="user-pill">
+          <div id="userAvatar" class="avatar">S</div>
+          <div class="user-meta">
+            <strong id="userName">Guest</strong>
+            <span id="userEmail">guest@discoverhub</span>
+          </div>
+          <button id="logoutBtn" class="logout-btn" title="Sign out" type="button">Exit</button>
+        </div>
+        <button id="themeToggle" class="theme-btn" type="button">Dark mode</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="eyebrow" id="profileBadge">Student Workspace</div>
+        <h1 id="rotatingTitle" class="rotating-title">Hello, what do you want to discover?</h1>
+        <p class="hero-sub">Search text or upload an image—get real cards from 6 global sources + compare &amp; export.</p>
+
+        <div class="mode-chips" id="modeChips"></div>
+
+        <!-- Search Bar + Google Lens Style Image Upload + Voice Search -->
+        <form id="searchForm" class="search-bar">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Ask or search anything (e.g., Salman Khan, ESP32, Shivaji Maharaj)..."
+            autocomplete="off"
+          />
+          <input id="imageUploadInput" type="file" accept="image/*" hidden />
+          <button id="uploadImgBtn" type="button" class="lens-btn" title="Search by uploading an image" aria-label="Search by uploading an image">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <button id="voiceSearchBtn" type="button" class="lens-btn" title="Voice search" aria-label="Voice search">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+          </button>
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+        <div id="suggestBox" class="suggest-box" hidden></div>
+
+        <!-- Uploaded Image Preview Panel (Google Lens style) -->
+        <div id="imageSearchPanel" class="img-search-panel" hidden>
+          <img id="uploadedPreview" src="" alt="Uploaded preview" class="uploaded-thumb" />
+          <div class="img-search-info">
+            <strong id="uploadedFileName">image.jpg</strong>
+            <p class="img-hint">Add a hint keyword below (optional) or use 1-click reverse image search:</p>
+            <div class="quick-links-bar" style="justify-content:flex-start; margin-top:6px;">
+              <a class="q-link" href="https://lens.google.com/" target="_blank" rel="noopener noreferrer">Google Lens ↗</a>
+              <a class="q-link" href="https://tineye.com/" target="_blank" rel="noopener noreferrer">TinEye Reverse ↗</a>
+              <a class="q-link" href="https://yandex.com/images/" target="_blank" rel="noopener noreferrer">Yandex Images ↗</a>
+              <button id="clearImgBtn" type="button" class="q-link" style="cursor:pointer;">✕ Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Source Toggles + High Credibility Filter -->
+        <div class="source-toggles" id="sourceToggles">
+          <select id="sortSelect" class="sort-select" title="Sort results">
+            <option value="default">Sort: Default</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="source">Source</option>
+            <option value="metric">Stars / Year / Citations</option>
+          </select>
+          <label><input type="checkbox" data-src="wiki" checked /> Wikipedia</label>
+          <label><input type="checkbox" data-src="images" checked /> Images</label>
+          <label><input type="checkbox" data-src="users" checked /> Accounts</label>
+          <label><input type="checkbox" data-src="books" checked /> Books</label>
+          <label><input type="checkbox" data-src="gh" checked /> GitHub</label>
+          <label><input type="checkbox" data-src="oa" checked /> Papers</label>
+          <label class="cred-pill"><input type="checkbox" id="credibleOnly" /> Verified / Academic Only</label>
+        </div>
+
+        <!-- Auto-Generated Topic Map -->
+        <div id="topicMapBar" class="topic-map-bar" hidden></div>
+
+        <!-- 1-Click External Deep Search -->
+        <div id="quickLinksBar" class="quick-links-bar" hidden></div>
+      </header>
+
+      <p id="statusMsg" class="status-msg" hidden></p>
+
+      <!-- Results Grid -->
+      <section id="resultsGrid" class="results-grid"></section>
+
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <button id="loadMoreBtn" class="btn-ghost" type="button">Load more results</button>
+      </div>
+
+      <!-- Saved View (Collections + Export PDF / MD / JSON) -->
+      <div id="savedContainer" hidden>
+        <div class="saved-toolbar">
+          <div class="folder-filters" id="folderFilters"></div>
+          <div class="export-actions">
+            <button id="exportMdBtn" type="button" class="save-btn">Export .MD</button>
+            <button id="exportPdfBtn" type="button" class="save-btn">Print / PDF</button>
+            <button id="exportJsonBtn" type="button" class="save-btn">Export JSON</button>
+            <button id="importJsonBtn" type="button" class="save-btn">Import JSON</button>
+            <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+        <section id="savedView" class="results-grid"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Compare Bar -->
+  <div id="compareBar" class="compare-bar" hidden>
+    <span id="compareCount">0 selected to compare</span>
+    <div>
+      <button id="openCompareBtn" type="button" class="btn-primary" style="padding:7px 14px; margin:0;">Compare Side-by-Side</button>
+      <button id="clearCompareBtn" type="button" class="logout-btn" style="margin-left:8px;">Clear</button>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="modal-backdrop" hidden>
+    <div class="modal-card" style="max-width:900px;">
+      <div class="modal-head">
+        <h3>Side-by-Side Comparison</h3>
+        <button id="closeCompareModal" class="modal-close" type="button">✕</button>
+      </div>
+      <div id="compareTableWrap" class="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" hidden>
+    <div class="modal-card" style="max-width:760px;">
+      <div class="modal-head">
+        <h3 id="lightboxTitle">Preview</h3>
+        <button id="closeLightboxBtn" class="modal-close" type="button">✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" style="width:100%; max-height:60vh; object-fit:contain; border-radius:10px; background:var(--card);" />
+      <a id="lightboxLink" class="card-link" href="#" target="_blank" rel="noopener noreferrer">Open original source ↗</a>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
