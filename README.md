@@ -3,7 +3,7 @@
 A frontend-only global discovery engine for Indian engineering students, teachers, professionals, founders and shoppers. One search shows live, filterable cards from many public sources in a clean, Gemini-inspired workspace.
 
 ## Live Demo
-Coming soon (link will be added after publishing)
+[Open DiscoverHub](https://shifashaikhayub.github.io/discoverhub/)
 
 ## Screenshot
 ![DiscoverHub screenshot](screenshot.png)
